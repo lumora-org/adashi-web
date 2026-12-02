@@ -1,0 +1,100 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-brand-50: #e8f6f0;
+  --color-brand-100: #c9ebdd;
+  --color-brand-200: #96d7bd;
+  --color-brand-300: #5cbb98;
+  --color-brand-400: #299c75;
+  --color-brand-500: #087f5b;
+  --color-brand-600: #076e50;
+  --color-brand-700: #075941;
+  --color-brand-800: #084635;
+  --color-brand-900: #07382c;
+
+  --color-navy-50: #eef3f6;
+  --color-navy-100: #d6e0e7;
+  --color-navy-500: #2b4a5f;
+  --color-navy-700: #1d3a4d;
+  --color-navy-900: #142b3b;
+
+  --color-gold-100: #fbf1dc;
+  --color-gold-400: #e7b54a;
+  --color-gold-500: #d99116;
+
+  --color-canvas: #f6f8f7;
+  --color-ink: #142b3b;
+  --color-muted: #52616b;
+  --color-line: #e3e9e6;
+  --color-success: #168a55;
+  --color-warning: #d99116;
+  --color-danger: #d64545;
+  --color-info: #2563a6;
+
+  --font-sans: 'Inter', 'Manrope', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 1rem;
+}
+
+:root {
+  color-scheme: light;
+}
+
+* {
+  border-color: var(--color-line);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-brand-200);
+  color: var(--color-brand-900);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brand-500);
+  outline-offset: 2px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  box-shadow: 0 1px 2px rgb(20 43 59 / 0.04), 0 8px 24px rgb(20 43 59 / 0.035);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes adashi-fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-in {
+  animation: adashi-fade 180ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
